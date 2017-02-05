@@ -27,7 +27,7 @@ This is a aws lambda function that is called upon by a slash command from slack.
 * The other fields are optional at this point.
 * Click "Save Integration".
 
-## Publish the hi-command project to an AWS Lambda instance
+### Publish the hi-command project to an AWS Lambda instance
 * Pull the code down and checkout the "develop" branch.
 * Open the solution
 * Notice two projects
