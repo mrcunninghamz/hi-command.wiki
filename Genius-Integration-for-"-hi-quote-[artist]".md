@@ -6,7 +6,7 @@ This is an integration to Genius' API. The plan is to have the command "/hi quot
 
 
 ## Development Notes
-This is how to call another lambda from inside of a lambda:
+This is how to call another lambda from inside of a lambda, assuming the lambda you are calling you own and is in the same region:
 
 `    using (var awsClient = new AmazonLambdaClient())
             {
