@@ -21,6 +21,6 @@ This is how to call another lambda from inside of a lambda, assuming the lambda 
 
 
 Also in your project.json you need to a reference to:
-"AWSSDK.Lambda": "3.3.2.6"
+    `"AWSSDK.Lambda": "3.3.2.6"`
 
 Otherwise you end up getting an error. CloudWatch will show you the error in the logs, this is actually quite helpful.
