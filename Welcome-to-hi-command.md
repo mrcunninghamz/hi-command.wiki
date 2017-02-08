@@ -30,12 +30,18 @@ This is a aws lambda function that is called upon by a slash command from slack.
 ### Publish the hi-command project to an AWS Lambda instance
 * Pull the code down and checkout the "develop" branch.
 * Open the solution
-* Notice two projects
-    * HiCommand
-         * This is the project we want to publish
-    * HiCommand.Tests
+* Notice these projects
+    * Core
+        * This has the slack related DTOs
+    * HiCommand.Master
+         * This is the master project that delegates orders to the other lambda functions
+    * HiCommand.Master.Tests
          * This is the test project
-* Right click on "HiCommand"
+    * HiCommand.Quote
+         * This is the lambda funciton that makes the Genius API call, crawls the page with the lyrics and pulls out a phrase that was annotated.
+    * HiCommand.Quote.Tests
+         * This is the test project
+* Right click on "HiCommand.Master" project
 * Select "Publish to AWS Lambda..."
     * If you do not see this please get the latest AWS Toolkit [here](https://aws.amazon.com/visualstudio/).
     * ![publish](https://i.imgsafe.org/761973cc21.png)
@@ -52,6 +58,13 @@ This is a aws lambda function that is called upon by a slash command from slack.
 * Click "Next".
 * In the "Role Name" field select "PowerUserAccess" Under the "New role based on AWS manged policy" section.
 * Click "Upload".
+* Do the same thing for the "HiCommand.Quote" Project.
+    * Make sure to name your function "HiCommand_Quote"
+    * This project requires a Genius API token that you can get [here](https://docs.genius.com/)
+    * Add an environmental variable on this page called "Genius_Token"
+    ![variable](https://i.imgsafe.org/b990a63a62.png)
+* Click "Upload".
+
 
 ### Create the AWS API Gateway
 * Log into your AWS Account
@@ -77,6 +90,7 @@ This is a aws lambda function that is called upon by a slash command from slack.
 * Click "Deploy"
 * We're almost there, we need to update our Slack Slash Command.
     * Copy the URL next to "Invoke URL" in the top of the Stage Editor.
+    * Notice that we didn't do this for the "HiCommand.Quote" project, this is because we are calling this lambda directly from the "HiCommand.Master" lambda.
 
 ## Update Your slack integration
 * Navigate to https://[your team name].slack.com/apps/manage
