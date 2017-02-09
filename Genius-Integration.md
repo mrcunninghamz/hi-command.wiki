@@ -8,7 +8,8 @@ This is an integration to Genius' API. The plan is to have the command "/hi quot
 ## Development Notes
 This is how to call another lambda from inside of a lambda, assuming the lambda you are calling you own and is in the same region:
 
-`    using (var awsClient = new AmazonLambdaClient())
+``` csharp    
+            using (var awsClient = new AmazonLambdaClient())
             {
                 var request = new InvokeRequest()
                 {
@@ -17,10 +18,11 @@ This is how to call another lambda from inside of a lambda, assuming the lambda 
                     InvocationType = InvocationType.Event
                 };
                 await awsClient.InvokeAsync(request);
-            }`
+            }
+```
 
 
 Also in your project.json you need to a reference to:
-    `"AWSSDK.Lambda": "3.3.2.6"`
+    "AWSSDK.Lambda": "3.3.2.6"
 
 Otherwise you end up getting an error. CloudWatch will show you the error in the logs, this is actually quite helpful.
