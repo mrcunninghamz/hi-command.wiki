@@ -5,5 +5,5 @@ Hi-Command is the beginnings of a bot used in slack that I use to explore AWS se
 A step by step guide to putting together a slack slash command integration. As features get added I will write up about those and try to maintain the documentation as best as I can.
 
 ## Sections
-* [Setup the project](https://github.com/mrcunninghamz/hi-command/wiki/Welcome-to-hi-command)
+* [Setup the project](https://github.com/mrcunninghamz/hi-command/wiki/Setup)
 * [Integration with Genius](https://github.com/mrcunninghamz/hi-command/wiki/Genius-Integration)
