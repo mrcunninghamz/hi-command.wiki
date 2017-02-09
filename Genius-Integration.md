@@ -13,9 +13,9 @@ This is how to call another lambda from inside of a lambda, assuming the lambda 
             {
                 var request = new InvokeRequest()
                 {
-                    FunctionName = "HiCommand_Quote",
+                    FunctionName = "HiCommand_Quote", //this is the name you gave the lambda during publish
                     Payload = JsonConvert.SerializeObject(slackMessage),
-                    InvocationType = InvocationType.Event
+                    InvocationType = InvocationType.Event //this says this is an async invocation type
                 };
                 await awsClient.InvokeAsync(request);
             }
@@ -23,6 +23,8 @@ This is how to call another lambda from inside of a lambda, assuming the lambda 
 
 
 Also in your project.json you need to a reference to:
-    "AWSSDK.Lambda": "3.3.2.6"
+``` json    
+"AWSSDK.Lambda": "3.3.2.6"
+```
 
 Otherwise you end up getting an error. CloudWatch will show you the error in the logs, this is actually quite helpful.
