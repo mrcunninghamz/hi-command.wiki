@@ -9,21 +9,21 @@ This is an integration to Genius' API. The plan is to have the command "/hi quot
 This is how to call another lambda from inside of a lambda, assuming the lambda you are calling you own and is in the same region:
 
 ``` csharp    
-            using (var awsClient = new AmazonLambdaClient())
-            {
-                var request = new InvokeRequest()
-                {
-                    //this is the name you gave the lambda during publish
-                    FunctionName = "HiCommand_Quote", 
-                    
-                    //this is a json string representation of the input param to send to your lambda
-                    Payload = JsonConvert.SerializeObject(slackMessage),
+    using (var awsClient = new AmazonLambdaClient())
+    {
+        var request = new InvokeRequest()
+        {
+            //this is the name you gave the lambda during publish
+            FunctionName = "HiCommand_Quote", 
+                
+            //this is a json string representation of the input param to send to your lambda
+            Payload = JsonConvert.SerializeObject(slackMessage),
 
-                    //this says this is an async invocation type
-                    InvocationType = InvocationType.Event 
-                };
-                await awsClient.InvokeAsync(request);
-            }
+            //this says this is an async invocation type
+            InvocationType = InvocationType.Event 
+        };
+        await awsClient.InvokeAsync(request);
+    }
 ```
 
 
