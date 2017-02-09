@@ -13,9 +13,14 @@ This is how to call another lambda from inside of a lambda, assuming the lambda 
             {
                 var request = new InvokeRequest()
                 {
-                    FunctionName = "HiCommand_Quote", //this is the name you gave the lambda during publish
+                    //this is the name you gave the lambda during publish
+                    FunctionName = "HiCommand_Quote", 
+                    
+                    //this is a json string representation of the input param to send to your lambda
                     Payload = JsonConvert.SerializeObject(slackMessage),
-                    InvocationType = InvocationType.Event //this says this is an async invocation type
+
+                    //this says this is an async invocation type
+                    InvocationType = InvocationType.Event 
                 };
                 await awsClient.InvokeAsync(request);
             }
